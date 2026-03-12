@@ -10,12 +10,14 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('countries', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('countries', function (Blueprint $table) {
+        $table->char('country_id', 2)->primary();
+        $table->string('country_name', 40)->nullable();
+        $table->integer('region_id')->nullable();
+        $table->foreign('region_id')->references('region_id')->on('regions');
+    });
+}
 
     /**
      * Reverse the migrations.

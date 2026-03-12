@@ -10,12 +10,12 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('regions', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('regions', function (Blueprint $table) {
+        $table->integer('region_id')->autoIncrement();
+        $table->string('region_name', 25)->nullable();
+    });
+}
 
     /**
      * Reverse the migrations.

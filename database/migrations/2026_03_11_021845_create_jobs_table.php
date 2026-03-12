@@ -10,18 +10,20 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('departments', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('jobs', function (Blueprint $table) {
+        $table->integer('job_id')->autoIncrement();
+        $table->string('job_title', 35);
+        $table->decimal('min_salary', 8, 2)->nullable();
+        $table->decimal('max_salary', 8, 2)->nullable();
+    });
+}
 
     /**
      * Reverse the migrations.
      */
     public function down(): void
     {
-        Schema::dropIfExists('departments');
+        Schema::dropIfExists('jobs');
     }
 };
